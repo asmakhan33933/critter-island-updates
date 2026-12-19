@@ -703,7 +703,7 @@ const Screens = {
           <p>No ads. No in-app purchases. No accounts. Nothing about your child is collected or shared: progress is stored only on this device.</p>
           <p>The game works fully offline. When the device is online it only checks for a free game update (a plain file download, nothing is sent). You can turn this off in Settings.</p>
           <p>A friendly break reminder appears after 25 minutes of play (you can turn it off in Settings).</p>
-          <p class="note">Game version ${Updater.WEB_VERSION} · ${(navigator.userAgent.match(/Chrome\/[0-9]+/) || [""])[0]}${Oops.list().length ? `<br>Last problems:<br>${Oops.list().slice(0, 3).map(x => x.replace(/[<>&]/g, '')).join('<br>')}` : ''}</p>
+          <p class="note">Game version ${Updater.WEB_VERSION} · ${(navigator.userAgent.match(/Chrome\/[0-9]+/) || [""])[0]}${Updater.lastLog().length ? '<br>Updates: ' + Updater.lastLog().slice(0, 2).join(' / ').replace(/[<>&]/g, '') : ''}${Oops.list().length ? `<br>Last problems:<br>${Oops.list().slice(0, 3).map(x => x.replace(/[<>&]/g, '')).join('<br>')}` : ''}</p>
         </div>
       </div>`));
     UI.bind(root, { back: () => UI.show(Screens.settings) });

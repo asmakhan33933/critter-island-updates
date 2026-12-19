@@ -11,6 +11,10 @@
   <div id="app"></div>
   <div id="toast" class="toast hidden"></div>
 
+  <script>
+    // Tell the live-update system right away that this version started fine.
+    try { var C0 = window.Capacitor; if (C0 && C0.isNativePlatform && C0.isNativePlatform()) C0.registerPlugin('CapacitorUpdater').notifyAppReady().catch(function () {}); } catch (e) {}
+  </script>
   <script src="js/oops.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/audio.js"></script>
